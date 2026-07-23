@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotización de Viaje — Japón 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6EFDF;--cream-2:#EEE3C8;--ink:#211A15;--indigo:#1F3A5F;--indigo-2:#2A4A75;--vermillion:#B23A2E;--vermillion-soft:#D6604A;--sakura:#E3A9AE;--gold:#AD8A3F;--stone:#79705F;--line:#DCCBA0;--white:#FFFCF3;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Zen Kaku Gothic New',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:60px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+header{background:radial-gradient(ellipse 900px 400px at 15% -10%,rgba(178,58,46,0.12),transparent 60%),var(--indigo);color:var(--cream);padding:56px 0 40px;position:relative;overflow:hidden;}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(178,58,46,0.35),transparent 70%);}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--vermillion-soft);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--vermillion-soft);}
+.eyebrow .kanji{font-family:'Shippori Mincho',serif;color:var(--sakura);font-size:13px;letter-spacing:.1em;border-left:1px solid rgba(255,255,255,0.25);padding-left:10px;margin-left:2px;}
+h1{font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(36px,5.2vw,54px);line-height:1.08;letter-spacing:-.02em;margin-bottom:10px;}
+header p.sub{color:#C9D3E0;font-size:15px;max-width:520px;line-height:1.55;}
+.wave-divider{height:20px;width:100%;background-color:var(--vermillion);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23F6EFDF' stroke-width='1.6' opacity='0.55'%3E%3Cpath d='M0 30a15 15 0 0 1 30 0'/%3E%3Cpath d='M30 30a15 15 0 0 1 30 0'/%3E%3Cpath d='M-15 30a15 15 0 0 1 30 0'/%3E%3Cpath d='M0 24a9 9 0 0 1 18 0'/%3E%3Cpath d='M18 24a9 9 0 0 1 18 0'/%3E%3Cpath d='M36 24a9 9 0 0 1 18 0'/%3E%3Cpath d='M-18 24a9 9 0 0 1 18 0'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat-x;background-size:60px 30px;background-position:bottom;}
+.switcher{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;}
+.switch-btn{font-family:'Zen Kaku Gothic New',sans-serif;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.2);color:#DCE3ED;padding:14px 22px;border-radius:4px;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.01em;transition:all .22s ease;text-align:left;flex:1 1 240px;}
+.switch-btn .n{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--vermillion-soft);letter-spacing:.15em;margin-bottom:5px;text-transform:uppercase;}
+.switch-btn.active{background:var(--cream);color:var(--indigo);border-color:var(--cream);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+.switch-btn.active .n{color:var(--vermillion);}
+.switch-btn:hover:not(.active){background:rgba(255,255,255,0.12);}
+.content{background:var(--cream);padding:40px 0;}
+.route-section{padding:32px 0 12px;}
+.route-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--stone);margin-bottom:20px;font-weight:600;}
+.route-map{display:flex;align-items:flex-start;width:100%;position:relative;padding-bottom:8px;overflow-x:auto;scroll-behavior:smooth;}
+.route-stop{flex:1;min-width:80px;text-align:center;position:relative;padding-top:14px;}
+.route-stop::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--line);}
+.route-stop.first::before{left:50%;}
+.route-stop.last::before{right:50%;}
+.route-stop::after{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--vermillion);border:2.5px solid var(--cream);box-shadow:0 0 0 1px var(--vermillion);}
+.route-stop-name{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.01em;}
+.model-info{padding:24px 0 32px;border-bottom:1px solid #E5D9C3;}
+.model-title{font-family:'Shippori Mincho',serif;font-size:28px;font-weight:700;margin-bottom:6px;color:var(--indigo);}
+.model-dates{font-size:14px;color:var(--stone);}
+#currency-toggle{display:flex;gap:8px;padding:20px 0;border-bottom:1px solid #E5D9C3;margin-bottom:28px;}
+#currency-toggle button{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border:1px solid #D4C8B0;background:#FFF8ED;color:var(--stone);cursor:pointer;border-radius:3px;transition:all .18s ease;}
+#currency-toggle button.active{background:var(--indigo);color:white;border-color:var(--indigo);}
+#currency-toggle button:hover:not(.active){background:#F0E6D3;}
+.day-card{border:1px solid #E5D9C3;border-radius:4px;margin-bottom:12px;background:#FEFDFB;overflow:hidden;transition:all .2s ease;}
+.day-card:hover{border-color:var(--vermillion-soft);box-shadow:0 4px 12px rgba(178,58,46,0.1);}
+.day-head{display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;user-select:none;background:#FEFDFB;transition:background .18s ease;}
+.day-card.open .day-head{background:#F8F4ED;}
+.day-head:hover{background:#F8F4ED;}
+.day-date{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--vermillion);min-width:60px;text-transform:uppercase;}
+.day-info{flex:1;}
+.day-title{font-size:14.5px;font-weight:700;color:var(--indigo);margin-bottom:4px;letter-spacing:.01em;}
+.day-count{font-size:12px;color:var(--stone);font-weight:500;}
+.day-amount{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;text-align:right;}
+.chevron{width:20px;height:20px;color:var(--stone);transition:transform .22s ease;flex-shrink:0;}
+.day-card.open .chevron{transform:rotate(180deg);}
+.day-body{max-height:0;overflow:hidden;transition:max-height .28s ease;background:#FAFAF8;border-top:1px solid #E5D9C3;}
+.item-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 20px;border-bottom:1px solid #F0EBE3;}
+.item-row:last-child{border-bottom:none;}
+.item-main{font-size:13.5px;font-weight:600;color:var(--ink);letter-spacing:.01em;}
+.item-price{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--indigo);white-space:nowrap;text-align:right;flex-shrink:0;}
+.summary{background:linear-gradient(135deg,#1F3A5F 0%,#2A4A75 100%);color:var(--cream);padding:40px 30px;border-radius:8px;margin-top:40px;box-shadow:0 16px 40px rgba(31,58,95,0.3);position:relative;overflow:hidden;}
+.summary::before{content:"";position:absolute;top:-50%;right:-50%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(179,58,46,0.15),transparent 70%);pointer-events:none;}
+.summary-total{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;}
+.total-label{font-family:'Shippori Mincho',serif;font-size:18px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;}
+.total-amount{font-family:'Shippori Mincho',serif;font-size:36px;font-weight:700;color:#FFD700;text-shadow:0 2px 8px rgba(0,0,0,0.2);}
+footer{padding:40px 0;text-align:center;color:var(--stone);font-size:13px;}
+footer p{margin-bottom:8px;}
+footer a{color:var(--vermillion);text-decoration:none;}
+@media (max-width:768px){.switch-btn{flex:1 1 100%;}.day-head{flex-direction:column;align-items:flex-start;gap:12px;}.day-amount{align-self:flex-start;}h1{font-size:28px;}.summary-total{flex-direction:column;align-items:flex-start;gap:12px;}.total-amount{font-size:30px;}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow"><span class="dot"></span><span>COTIZACIÓN DE VIAJE — 2026</span><span class="kanji">日本旅行</span></div>
+<h1>Japón — Propuesta de itinerario</h1>
+<p class="sub">Desglose completo de servicios día por día. Selecciona la ruta y la moneda, y toca cualquier fecha para ver el detalle.</p>
+<div class="switcher" id="model-switcher">
+<button class="switch-btn" data-model="model1"><span class="n">Modelo 01</span>Ruta Clásica</button>
+<button class="switch-btn" data-model="model2"><span class="n">Modelo 02</span>Ruta Aventura</button>
+</div>
+</div>
+</header>
+<div class="wave-divider"></div>
+<div class="content">
+<div class="wrap">
+<div class="route-section">
+<div class="route-label">Recorrido</div>
+<div class="route-map" id="route-map"></div>
+</div>
+<div class="model-info">
+<div class="model-title" id="model-title"></div>
+<div class="model-dates" id="model-dates"></div>
+</div>
+<div id="currency-toggle">
+<button data-cur="mxn" class="active">MXN $</button>
+<button data-cur="usd">USD $</button>
+</div>
+<div id="day-list"></div>
+<div class="summary">
+<div class="summary-total">
+<div class="total-label">Precio Total</div>
+<div class="total-amount" id="total-amount"></div>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="wrap">
+<p><strong>Viajes Pasela S.A de C.V</strong></p>
+<p>vpasela@vpmex.com.mx | Tel: +52-55-4498-0884</p>
+<p style="margin-top:16px;color:#B8A891;">Cotización válida por 60 días desde la emisión. Consulte términos y condiciones de cancelación.</p>
+</div>
+</footer>
+<script id="trip-data" type="application/json">{"model1": {"title": "Ruta Clásica", "date_range": "7 - 23 de Septiembre 2026", "route": ["Tokio", "Hakone", "Kyoto", "Nara", "Osaka", "Hiroshima"], "days": [{"date": "07 Sep", "items": [{"main": "Traslado Aeropuerto Narita → Hotel (Alphard/Chofer en inglés)", "usd": 214.37, "mxn": 3922.88}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 188.64, "mxn": 3452.14}]}, {"date": "08 Sep", "items": [{"main": "Tour Tokio Día Completo (Asakusa/Sensoji/Meiji/Harajuku/Shibuya) + Pase Metro", "usd": 15.01, "mxn": 274.6}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 201.5, "mxn": 3687.51}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "09 Sep", "items": [{"main": "Alphard 10 Horas (Excursión Hakone/Monte Fuji)", "usd": 464.46, "mxn": 8499.58}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 201.5, "mxn": 3687.51}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "10 Sep", "items": [{"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 201.5, "mxn": 3687.51}]}, {"date": "11 Sep", "items": [{"main": "Traslado Hotel → Estación Tokio (Alphard/Chofer en inglés)", "usd": 121.47, "mxn": 2222.97}, {"main": "Shinkansen Tokio → Kyoto (Asiento Reservado Estándar)", "usd": 202.5, "mxn": 3705.82}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 141.48, "mxn": 2589.1}]}, {"date": "12 Sep", "items": [{"main": "Alphard 8 Horas - Tour Kyoto Día Completo", "usd": 500.19, "mxn": 9153.39}, {"main": "Entrada Kinkaku-ji (incl. guía)", "usd": 10.72, "mxn": 196.14}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 175.06, "mxn": 3203.69}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "13 Sep", "items": [{"main": "Alphard 8 Horas - Tour Nara Día Completo", "usd": 500.19, "mxn": 9153.39}, {"main": "Entrada Todai-ji (incl. guía)", "usd": 17.15, "mxn": 313.83}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 152.91, "mxn": 2798.32}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "14 Sep", "items": [{"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 143.62, "mxn": 2628.33}]}, {"date": "15 Sep", "items": [{"main": "Alphard 10 Horas - Tour Osaka Día Completo", "usd": 500.19, "mxn": 9153.39}, {"main": "Entrada Castillo de Osaka (incl. guía)", "usd": 25.72, "mxn": 470.75}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 143.62, "mxn": 2628.33}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "16 Sep", "items": [{"main": "Taxi Hotel ↔ Estación Shin-Osaka (Redondo)", "usd": 64.31, "mxn": 1176.86}, {"main": "Shinkansen Osaka ↔ Hiroshima (Asiento Reservado, incl. guía, Redondo)", "usd": 460.89, "mxn": 8434.2}, {"main": "Tren JR Hiroshima ↔ Miyajimaguchi (incl. guía, Redondo)", "usd": 18.01, "mxn": 329.52}, {"main": "Ferry a Miyajima (incl. guía, Redondo)", "usd": 8.57, "mxn": 156.92}, {"main": "Impuesto de Acceso Miyajima", "usd": 2.14, "mxn": 39.23}, {"main": "Tour Santuario Itsukushima", "usd": 6.43, "mxn": 117.69}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 165.78, "mxn": 3033.7}, {"main": "Guía de Habla Hispana", "usd": 305.31, "mxn": 5587.14}]}, {"date": "17 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 165.78, "mxn": 3033.7}]}, {"date": "18 Sep", "items": [{"main": "Entrada Universal Studios Japan", "usd": 141.48, "mxn": 2589.1}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 165.78, "mxn": 3033.7}]}, {"date": "19 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 314.4, "mxn": 5753.56}]}, {"date": "20 Sep", "items": [{"main": "Pase Osaka Sightseeing 2 Días", "usd": 71.46, "mxn": 1307.63}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 314.4, "mxn": 5753.56}]}, {"date": "21 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 280.1, "mxn": 5125.9}]}, {"date": "22 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 204.36, "mxn": 3739.81}]}, {"date": "23 Sep", "items": [{"main": "Traslado Hotel Osaka → Aeropuerto Kansai (Alphard/Chofer en inglés)", "usd": 214.37, "mxn": 3922.88}]}], "total_mxn": 156500, "total_usd": 8552}, "model2": {"title": "Ruta Aventura", "date_range": "8 - 23 de Septiembre 2026", "route": ["Tokio", "Kamakura", "Kyoto", "Uji", "Osaka", "Kobe"], "days": [{"date": "08 Sep", "items": [{"main": "Traslado Aeropuerto Narita → Hotel (Alphard/Chofer en inglés)", "usd": 217.29, "mxn": 3976.42}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 204.25, "mxn": 3737.84}]}, {"date": "09 Sep", "items": [{"main": "Tour Tokio Día Completo (Asakusa/Meiji/Harajuku/Shibuya) + Pase Metro (incl. guía)", "usd": 15.21, "mxn": 278.35}, {"main": "Entrada Torre de Tokio (incl. guía)", "usd": 32.59, "mxn": 596.46}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 204.25, "mxn": 3737.84}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "10 Sep", "items": [{"main": "Alphard 10 Horas (Kamakura/Santuario Tsuruoka Hachimangu/Minato Mirai/Almacenes Rojos)", "usd": 470.8, "mxn": 8615.59}, {"main": "Entrada Gran Buda de Kamakura (incl. guía)", "usd": 6.52, "mxn": 119.29}, {"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 204.25, "mxn": 3737.84}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "11 Sep", "items": [{"main": "Hotel Tokio - Sunshine City Prince Habitación Twin B", "usd": 204.25, "mxn": 3737.84}]}, {"date": "12 Sep", "items": [{"main": "Traslado Hotel → Estación Tokio (Alphard/Chofer en inglés)", "usd": 123.13, "mxn": 2253.31}, {"main": "Shinkansen Tokio → Kyoto (Asiento Reservado Estándar)", "usd": 205.27, "mxn": 3756.4}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 177.45, "mxn": 3247.41}]}, {"date": "13 Sep", "items": [{"main": "Alphard 8 Horas - Tour Kyoto Día Completo", "usd": 507.01, "mxn": 9278.32}, {"main": "Entrada Kiyomizu-dera (incl. guía)", "usd": 10.86, "mxn": 198.82}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 155.0, "mxn": 2836.52}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "14 Sep", "items": [{"main": "Alphard 8 Horas - Tour Kyoto (incl. guía)", "usd": 15.21, "mxn": 278.35}, {"main": "Alphard 8 Horas - Tour Uji/Fushimi Día Completo", "usd": 507.01, "mxn": 9278.32}, {"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 145.58, "mxn": 2664.2}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "15 Sep", "items": [{"main": "Hotel Kyoto - Keihan Estación Sur Habitación Twin", "usd": 145.58, "mxn": 2664.2}]}, {"date": "16 Sep", "items": [{"main": "Alphard 10 Horas - Tour Osaka Día Completo", "usd": 507.01, "mxn": 9278.32}, {"main": "Entrada Castillo de Osaka (incl. guía)", "usd": 26.07, "mxn": 477.17}, {"main": "Entrada Torre Tsutenkaku (incl. guía)", "usd": 32.59, "mxn": 596.46}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 252.06, "mxn": 4612.65}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "17 Sep", "items": [{"main": "Alphard 10 Horas - Tour Kobe Día Completo", "usd": 507.01, "mxn": 9278.32}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 168.04, "mxn": 3075.1}, {"main": "Guía de Habla Hispana", "usd": 309.47, "mxn": 5663.39}]}, {"date": "18 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 168.04, "mxn": 3075.1}]}, {"date": "19 Sep", "items": [{"main": "Entrada Universal Studios Japan", "usd": 157.9, "mxn": 2889.53}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 318.69, "mxn": 5832.09}]}, {"date": "20 Sep", "items": [{"main": "Pase Osaka Sightseeing 2 Días", "usd": 72.43, "mxn": 1325.47}, {"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 318.69, "mxn": 5832.09}]}, {"date": "21 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 283.93, "mxn": 5195.86}]}, {"date": "22 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 207.15, "mxn": 3790.86}]}, {"date": "23 Sep", "items": [{"main": "Hotel Osaka - DoubleTree by Hilton Habitación Twin", "usd": 207.15, "mxn": 3790.86}, {"main": "Traslado Hotel Osaka → Aeropuerto Kansai (Alphard/Chofer en inglés)", "usd": 217.29, "mxn": 3976.42}]}], "total_mxn": 162000, "total_usd": 8852}}</script>
+<script>
+const DATA=JSON.parse(document.getElementById('trip-data').textContent);
+let currentModel='model1';
+let currentCurrency='mxn';
+const fmt=(n,cur)=>{if(n===null||n===undefined)return'—';const symbol=cur==='usd'?'US$ ':'$ ';return symbol+Math.round(Number(n)).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:0});};
+function renderRoute(model){const el=document.getElementById('route-map');const stops=model.route;el.innerHTML=stops.map((s,i)=>'<div class="route-stop '+(i===0?'first':'')+' '+(i===stops.length-1?'last':'')+'"><div class="route-stop-name">'+s+'</div></div>').join('');}
+function dayTotal(day,cur){return day.items.reduce((sum,it)=>sum+(cur==='mxn'?it.mxn:it.usd),0);}
+function renderDays(model){const list=document.getElementById('day-list');list.innerHTML=model.days.map((day,idx)=>{const total=dayTotal(day,currentCurrency);return'<div class="day-card" data-idx="'+idx+'"><div class="day-head" onclick="toggleDay(this)"><div class="day-date">'+day.date+'</div><div class="day-info"><div class="day-title">'+day.items[0].main+'</div><div class="day-count">'+day.items.length+' servicio'+(day.items.length>1?'s':'')+' </div></div><div class="day-amount">'+fmt(total,currentCurrency)+'</div><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></div><div class="day-body">'+day.items.map(it=>'<div class="item-row"><div><div class="item-main">'+it.main+'</div></div><div class="item-price">'+fmt(currentCurrency==='mxn'?it.mxn:it.usd,currentCurrency)+'</div></div>').join('')+'</div></div>';}).join('');}
+function renderSummary(model){const total=currentCurrency==='mxn'?model.total_mxn:model.total_usd;document.getElementById('total-amount').textContent=fmt(total,currentCurrency);}
+function toggleDay(headEl){const card=headEl.parentElement;const body=card.querySelector('.day-body');const isOpen=card.classList.contains('open');if(isOpen){body.style.maxHeight=null;card.classList.remove('open');}else{card.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}}
+function render(){const model=DATA[currentModel];document.getElementById('model-title').textContent=model.title;document.getElementById('model-dates').textContent=model.date_range;renderRoute(model);renderDays(model);renderSummary(model);document.querySelectorAll('.switch-btn').forEach(b=>{b.classList.toggle('active',b.dataset.model===currentModel);});document.querySelectorAll('#currency-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.cur===currentCurrency);});}
+document.getElementById('model-switcher').addEventListener('click',(e)=>{const btn=e.target.closest('.switch-btn');if(!btn)return;currentModel=btn.dataset.model;render();});
+document.getElementById('currency-toggle').addEventListener('click',(e)=>{const btn=e.target.closest('button');if(!btn)return;currentCurrency=btn.dataset.cur;render();});
+render();
+</script>
+</body>
+</html>
